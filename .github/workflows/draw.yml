@@ -1,0 +1,32 @@
+name: draw the pictures
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: [draw.py, .github/workflows/draw.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: draw
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 draw.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the pictures if they have changed
+        run: |
+          git add pictures
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Draw the latest test results"
+          git push
