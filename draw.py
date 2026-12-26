@@ -87,7 +87,7 @@ def header(wide: bool, theme: str) -> str:
         words += lines(
             41,
             190,
-            ["I build data pipelines for insurance", "and healthcare, and I prove", "that they are right."],
+            ["I build data pipelines for", "insurance and healthcare, and", "I prove that they are right."],
             19,
             "#fff",
             28,
